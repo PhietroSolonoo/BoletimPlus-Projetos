@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: escolaplus-api
+    container_name: escolaplus-api
+    ports:
+      - "8000:8000"
+    # O .env é opcional: sem ele, a API roda com SQLite e o provedor mock.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Fixos para o container: sobrescrevem os caminhos locais do .env.
+      DATABASE_URL: sqlite:////var/escolaplus/escolaplus.db
+      RAG_INDEX_DIR: /var/escolaplus/.index
+    volumes:
+      - escolaplus-data:/var/escolaplus
+    restart: unless-stopped
+
+volumes:
+  escolaplus-data:

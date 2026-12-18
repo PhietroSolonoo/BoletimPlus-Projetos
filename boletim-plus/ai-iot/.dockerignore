@@ -1,0 +1,21 @@
+# Segredos e dados locais nunca entram na imagem.
+.env
+.env.*
+*.db
+*.sqlite3
+.index/
+
+# Ambiente e artefatos locais
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Fora do runtime
+.git/
+.vscode/
+docs/
+tests/

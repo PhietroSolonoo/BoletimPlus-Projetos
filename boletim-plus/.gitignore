@@ -1,0 +1,57 @@
+# Dependências e build
+node_modules/
+bin/
+obj/
+target/
+build/
+dist/
+out/
+.gradle/
+.expo/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.index/
+
+# IDEs
+.idea/
+.vs/
+*.iml
+*.user
+*.suo
+.settings/
+.classpath
+.project
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+application-local.properties
+appsettings.*.local.json
+*.pem
+*.key
+*.pfx
+*.jks
+*.keystore
+
+# Bancos locais
+*.db
+*.sqlite
+
+# Logs e temporários
+*.log
+logs/
+*.tmp
+*.hprof
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Artefatos compilados
+*.class
+*.war
+*.ear

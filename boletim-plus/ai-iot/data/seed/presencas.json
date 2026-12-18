@@ -1,0 +1,25 @@
+[
+  {"codigo": "AL-2026-001", "data": "2026-10-05", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-001", "data": "2026-10-06", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-001", "data": "2026-10-07", "presente": false, "justificada": false},
+
+  {"codigo": "AL-2026-002", "data": "2026-10-05", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-002", "data": "2026-10-06", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-002", "data": "2026-10-07", "presente": false, "justificada": false},
+
+  {"codigo": "AL-2026-003", "data": "2026-10-05", "presente": true, "justificada": false},
+  {"codigo": "AL-2026-003", "data": "2026-10-06", "presente": true, "justificada": false},
+  {"codigo": "AL-2026-003", "data": "2026-10-07", "presente": true, "justificada": false},
+
+  {"codigo": "AL-2026-004", "data": "2026-10-05", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-004", "data": "2026-10-06", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-004", "data": "2026-10-07", "presente": false, "justificada": false},
+
+  {"codigo": "AL-2026-005", "data": "2026-10-05", "presente": false, "justificada": true},
+  {"codigo": "AL-2026-005", "data": "2026-10-06", "presente": false, "justificada": false},
+  {"codigo": "AL-2026-005", "data": "2026-10-07", "presente": false, "justificada": false},
+
+  {"codigo": "AL-2026-006", "data": "2026-10-05", "presente": true, "justificada": false},
+  {"codigo": "AL-2026-006", "data": "2026-10-06", "presente": true, "justificada": false},
+  {"codigo": "AL-2026-006", "data": "2026-10-07", "presente": true, "justificada": false}
+]

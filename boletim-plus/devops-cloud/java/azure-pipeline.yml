@@ -1,0 +1,71 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: vg-boletimplus
+  - name: imageRepository
+    value: boletimplus-java
+  - name: dockerfilePath
+    value: java/dockerfiles/Dockerfile.java
+  - name: tag
+    value: $(Build.BuildId)
+
+stages:
+  - stage: CI
+    displayName: Build e testes - API Java
+    jobs:
+      - job: Build
+        displayName: Gradle, JUnit e imagem
+        steps:
+          - task: JavaToolInstaller@0
+            displayName: Java 21
+            inputs:
+              versionSpec: '21'
+              jdkArchitectureOption: x64
+              jdkSourceOption: PreInstalled
+
+          - script: chmod +x gradlew && ./gradlew test bootJar --no-daemon
+            workingDirectory: java
+            displayName: Testes JUnit e pacote (bootJar)
+
+          - task: PublishTestResults@2
+            displayName: Publicar resultados JUnit
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: '**/build/test-results/test/TEST-*.xml'
+              testRunTitle: JUnit - API Java
+
+          - task: Docker@2
+            displayName: Build e push da imagem no ACR
+            inputs:
+              command: buildAndPush
+              containerRegistry: sc-acr-boletimplus
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              buildContext: java
+              tags: |
+                $(tag)
+                latest
+
+          - task: CopyFiles@2
+            displayName: Separar pacote e scripts
+            inputs:
+              SourceFolder: java
+              Contents: |
+                build/libs/*.jar
+                scripts/**
+              TargetFolder: $(Build.ArtifactStagingDirectory)
+
+          - task: PublishBuildArtifacts@1
+            displayName: Publicar artefato drop
+            inputs:
+              PathtoPublish: $(Build.ArtifactStagingDirectory)
+              ArtifactName: drop

@@ -1,0 +1,5 @@
+-r requirements.txt
+# Opcionais: embeddings densos multilíngues e índice vetorial ANN.
+# Sem estes pacotes o sistema usa o embedder determinístico por hashing (offline).
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0.post1

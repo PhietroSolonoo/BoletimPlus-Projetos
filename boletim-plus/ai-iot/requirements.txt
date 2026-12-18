@@ -1,0 +1,10 @@
+fastapi>=0.136.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.13.0
+pydantic-settings>=2.7.1
+SQLAlchemy>=2.0.41
+python-dotenv>=1.0.1
+httpx>=0.28.1
+numpy>=2.5.0
+pytest>=8.3.4
+oracledb>=2.5.0

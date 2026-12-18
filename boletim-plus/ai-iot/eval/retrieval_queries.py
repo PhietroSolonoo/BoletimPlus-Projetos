@@ -1,0 +1,23 @@
+"""20 consultas com fonte esperada, para medir hit@3 do RAG."""
+CONSULTAS = [
+    ("meu filho está com febre e precisa de médico", "saude"),
+    ("o ônibus foi cortado, não tem como chegar", "transporte"),
+    ("precisamos de ajuda com alimentação", "familiar_social"),
+    ("o aluno está com problemas de ansiedade", "saude"),
+    ("quero saber sobre o passe escolar", "transporte"),
+    ("a família está em situação de rua", "familiar_social"),
+    ("meu filho foi ameaçado na escola", "risco_seguranca"),
+    ("preciso do Bolsa Família", "financeiro"),
+    ("quero saber se perde o benefício por falta", "financeiro"),
+    ("como funciona o Conselho Tutelar", "risco_seguranca"),
+    ("a escola pode me ajudar com o uniforme", "financeiro"),
+    ("meu filho está com dificuldade na escola", "escolar"),
+    ("o que é o CAPS", "saude"),
+    ("o que é o CRAS", "familiar_social"),
+    ("quero apoio psicológico", "saude"),
+    ("a aluna está em risco de evasão", "escolar"),
+    ("regimento da escola sobre faltas", "escolar"),
+    ("meu filho não tem o que comer", "familiar_social"),
+    ("a aluna apanha em casa", "risco_seguranca"),
+    ("preciso de intérprete ou apoio para minha filha com deficiência", "familiar_social"),
+]
